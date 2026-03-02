@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oración de Liberación</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --purple: #4a1a6e;
+    --purple-deep: #2d0f45;
+    --cream: #fdf6e3;
+    --white-soft: rgba(255,255,255,0.92);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--purple-deep);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: screen;
+  }
+
+  /* Animated background */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, #5a1f8a 0%, #2d0f45 50%, #0e0420 100%);
+  }
+
+  /* Floating light orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0;
+    animation: floatOrb var(--dur, 8s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .orb-1 { width: 300px; height: 300px; background: rgba(201,168,76,0.25); top: 10%; left: 20%; --dur: 9s; --delay: 0s; }
+  .orb-2 { width: 200px; height: 200px; background: rgba(120,60,180,0.4); top: 60%; right: 15%; --dur: 11s; --delay: 2s; }
+  .orb-3 { width: 400px; height: 400px; background: rgba(201,168,76,0.1); bottom: 10%; left: 40%; --dur: 14s; --delay: 1s; }
+  .orb-4 { width: 150px; height: 150px; background: rgba(255,230,150,0.2); top: 40%; left: 5%; --dur: 7s; --delay: 3s; }
+
+  @keyframes floatOrb {
+    0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+    20% { opacity: 1; }
+    50% { transform: translateY(-30px) scale(1.05); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(20px) scale(0.9); }
+  }
+
+  /* Particle stars */
+  .stars {
+    position: absolute;
+    inset: 0;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--t, 3s) ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.5); }
+  }
+
+  /* Golden rays */
+  .rays {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(201,168,76,0.03) 5deg, transparent 10deg, transparent 20deg, rgba(201,168,76,0.02) 25deg, transparent 30deg);
+    animation: rotateSlow 60s linear infinite;
+    transform-origin: center bottom;
+  }
+
+  @keyframes rotateSlow {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(360deg); }
+  }
+
+  /* Main container */
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 80px;
+  }
+
+  /* Lotus / sacred symbol at top */
+  .lotus-container {
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: riseIn 2s ease forwards 0.5s;
+  }
+
+  .lotus {
+    width: 80px;
+    height: 80px;
+    position: relative;
+  }
+
+  .lotus svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 15px rgba(201,168,76,0.6));
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(201,168,76,0.6)); }
+    50% { transform: scale(1.08); filter: drop-shadow(0 0 30px rgba(201,168,76,0.9)); }
+  }
+
+  /* Title */
+  .title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: riseIn 1.5s ease forwards 1s;
+    text-shadow: 0 0 40px rgba(201,168,76,0.4), 0 2px 4px rgba(0,0,0,0.5);
+  }
+
+  .title-divider {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 50px;
+    opacity: 0;
+    animation: riseIn 1s ease forwards 1.5s;
+  }
+
+  /* Prayer card */
+  .card {
+    max-width: 780px;
+    width: 100%;
+    background: rgba(20, 5, 40, 0.6);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 2px;
+    padding: clamp(30px, 6vw, 70px) clamp(25px, 6vw, 65px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 80px rgba(100,40,160,0.3), 0 0 0 1px rgba(201,168,76,0.05) inset;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 60px; height: 60px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.4;
+  }
+  .card::before { top: 15px; left: 15px; border-width: 1px 0 0 1px; }
+  .card::after { bottom: 15px; right: 15px; border-width: 0 1px 1px 0; }
+
+  /* Prayer blocks */
+  .prayer-block {
+    margin-bottom: 35px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: riseIn 1s ease forwards;
+  }
+
+  .prayer-block:nth-child(1) { animation-delay: 1.8s; }
+  .prayer-block:nth-child(2) { animation-delay: 2.3s; }
+  .prayer-block:nth-child(3) { animation-delay: 2.8s; }
+  .prayer-block:nth-child(4) { animation-delay: 3.3s; }
+  .prayer-block:nth-child(5) { animation-delay: 3.8s; }
+  .prayer-block:nth-child(6) { animation-delay: 4.3s; }
+
+  .prayer-block p {
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    line-height: 1.9;
+    color: rgba(253, 246, 227, 0.9);
+    text-align: center;
+    font-weight: 300;
+  }
+
+  .prayer-block p strong {
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  .prayer-block .instruction {
+    font-style: italic;
+    font-size: 0.9em;
+    color: rgba(201,168,76,0.7);
+    margin-top: 6px;
+  }
+
+  .divider-line {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+    margin: 30px auto;
+  }
+
+  /* Closing */
+  .closing {
+    text-align: center;
+    margin-top: 10px;
+    opacity: 0;
+    animation: riseIn 1s ease forwards 4.8s;
+  }
+
+  .closing .amen {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    color: var(--gold-light);
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 20px rgba(201,168,76,0.5);
+    animation: pulseGlow 3s ease-in-out infinite;
+    animation-delay: 5s;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(201,168,76,0.4); }
+    50% { text-shadow: 0 0 40px rgba(201,168,76,0.8), 0 0 60px rgba(201,168,76,0.4); }
+  }
+
+  .closing .wait {
+    font-style: italic;
+    color: rgba(201,168,76,0.6);
+    font-size: 0.95rem;
+    margin-top: 12px;
+  }
+
+  /* Source */
+  .source {
+    margin-top: 45px;
+    text-align: center;
+    opacity: 0;
+    animation: riseIn 1s ease forwards 5.3s;
+  }
+
+  .source p {
+    font-style: italic;
+    color: rgba(201,168,76,0.45);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* Name input */
+  .name-section {
+    max-width: 780px;
+    width: 100%;
+    margin-bottom: 30px;
+    text-align: center;
+    opacity: 0;
+    animation: riseIn 1.5s ease forwards 1.3s;
+  }
+
+  .name-label {
+    font-family: 'Cinzel', serif;
+    color: rgba(201,168,76,0.7);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .name-input {
+    background: rgba(20, 5, 40, 0.5);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 2px;
+    padding: 12px 24px;
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    letter-spacing: 0.05em;
+  }
+
+  .name-input::placeholder {
+    color: rgba(201,168,76,0.3);
+    font-style: italic;
+  }
+
+  .name-input:focus {
+    border-color: rgba(201,168,76,0.7);
+    box-shadow: 0 0 20px rgba(201,168,76,0.15);
+  }
+
+  .name-highlight {
+    color: var(--gold-light);
+    font-weight: 400;
+    border-bottom: 1px solid rgba(201,168,76,0.4);
+    padding: 0 4px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  /* Peace pulse ring */
+  .peace-ring {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    z-index: 10;
+    opacity: 0;
+    animation: riseIn 1s ease forwards 6s;
+  }
+
+  .peace-ring::before, .peace-ring::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.6);
+    animation: ripple 2.5s ease-out infinite;
+  }
+
+  .peace-ring::after { animation-delay: 1.25s; }
+
+  @keyframes ripple {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  /* Rise in animation */
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    width: 6px;
+    height: 10px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.6), transparent);
+    border-radius: 50% 50% 50% 0;
+    animation: petalFall var(--speed, 10s) linear infinite;
+    animation-delay: var(--del, 0s);
+    opacity: 0;
+    left: var(--x, 50%);
+    top: -20px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes petalFall {
+    0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(360deg) translateX(50px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- Background -->
+<div class="bg">
+  <div class="rays"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="stars" id="stars"></div>
+</div>
+
+<!-- Floating petals -->
+<div class="petal" style="--x:10%; --speed:12s; --del:0s;"></div>
+<div class="petal" style="--x:25%; --speed:15s; --del:3s;"></div>
+<div class="petal" style="--x:50%; --speed:10s; --del:6s;"></div>
+<div class="petal" style="--x:75%; --speed:13s; --del:1s;"></div>
+<div class="petal" style="--x:90%; --speed:11s; --del:8s;"></div>
+<div class="petal" style="--x:40%; --speed:14s; --del:4s;"></div>
+
+<!-- Peace ring -->
+<div class="peace-ring"></div>
+
+<main class="page">
+
+  <!-- Lotus icon -->
+  <div class="lotus-container">
+    <div class="lotus">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- Lotus petals -->
+        <path d="M50 80 C50 80 30 60 30 40 C30 25 40 15 50 15 C60 15 70 25 70 40 C70 60 50 80 50 80Z" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.7)" stroke-width="0.8"/>
+        <path d="M50 80 C50 80 15 65 10 45 C7 30 15 18 28 18 C40 18 50 35 50 35 C50 35 45 55 50 80Z" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/>
+        <path d="M50 80 C50 80 85 65 90 45 C93 30 85 18 72 18 C60 18 50 35 50 35 C50 35 55 55 50 80Z" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/>
+        <path d="M50 80 C50 80 5 75 2 55 C0 38 10 25 22 25 C35 25 45 45 50 80Z" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.35)" stroke-width="0.8"/>
+        <path d="M50 80 C50 80 95 75 98 55 C100 38 90 25 78 25 C65 25 55 45 50 80Z" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.35)" stroke-width="0.8"/>
+        <!-- Center light -->
+        <circle cx="50" cy="50" r="6" fill="rgba(232,208,138,0.5)" />
+        <circle cx="50" cy="50" r="3" fill="rgba(255,240,180,0.9)" />
+      </svg>
+    </div>
+  </div>
+
+  <h1 class="title">Oración de Liberación</h1>
+  <div class="title-divider"></div>
+
+  <!-- Name input -->
+  <div class="name-section">
+    <label class="name-label" for="nameInput">✦ Escribe tu nombre completo ✦</label>
+    <input class="name-input" id="nameInput" type="text" placeholder="Tu nombre completo aquí..." autocomplete="off" />
+  </div>
+
+  <article class="card">
+
+    <div class="prayer-block">
+      <p>En nombre de Dios Todo Poderoso, Padre Madre Creador de Todo lo que Es, Yo (<strong><span id="nameDisplay" class="name-highlight">__nombre completo__</span></strong>) demando y ordeno en mi energía que toda energía ajena a mi sea eliminada de mi ahora.</p>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="prayer-block">
+      <p>Invoco a mi Ser Cristico / Ser Superior / Amada Presencia Yo Soy para que determinen y eliminen las energías que deben salir de mi, mías o ajenas, para que yo evolucione y me haga uno con la energía Dorada de Iluminación.</p>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="prayer-block">
+      <p>Rompo todos los contratos, promesas, juramentos, conscientes e inconscientes, que yo haya hecho, en esta vida y vidas pasadas, o que se hayan hecho en mi nombre que le den acceso a estas energías dentro de mi energía.</p>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="prayer-block">
+      <p>Pido perdón y perdono a todos los involucrados.</p>
+      <p class="instruction">(Repetir 10 veces más o hasta que se sienta paz)</p>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="prayer-block">
+      <p>Doy permiso que se me realicen todos los cambios necesarios a través de los Ángeles y Arcángeles para que solo la Luz Dorada de Dios pueda tocarme e influenciarme.</p>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="closing">
+      <p style="color:rgba(253,246,227,0.85); font-size:1.05rem; margin-bottom:16px;">Hágase en nombre de mi Amada Presencia Yo Soy.</p>
+      <p class="amen">Amén, Amén, Amén y Amén</p>
+      <p class="wait">(espera 3 min para que los cambios se realicen en ti)</p>
+    </div>
+
+  </article>
+
+  <div class="source">
+    <p>Canalizada por Melkhizedekh a través Hada Marciot</p>
+    <p>www.universoholistico.com</p>
+  </div>
+
+</main>
+
+<script>
+  // Dynamic name update
+  const nameInput = document.getElementById('nameInput');
+  const nameDisplay = document.getElementById('nameDisplay');
+  nameInput.addEventListener('input', () => {
+    const val = nameInput.value.trim();
+    nameDisplay.textContent = val || '__nombre completo__';
+  });
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top = e.clientY - 6 + 'px';
+  });
+
+  // Generate stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--t:${2+Math.random()*4}s;--d:${Math.random()*5}s;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;`;
+    starsContainer.appendChild(star);
+  }
+
+  // Soft ambient sound (optional visual breath pulse on body click)
+  let breathActive = false;
+  document.body.addEventListener('click', () => {
+    if (!breathActive) {
+      breathActive = true;
+      document.body.style.transition = 'background 2s ease';
+      setInterval(() => {
+        document.body.style.filter = 'brightness(1.04)';
+        setTimeout(() => { document.body.style.filter = 'brightness(1)'; }, 2000);
+      }, 4000);
+    }
+  });
+</script>
+</body>
+</html>
